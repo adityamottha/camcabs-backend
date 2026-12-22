@@ -33,7 +33,7 @@ const driverEarningSchema = new mongoose.Schema(
   },
   {
     timestamps: true,
-  }
+  },
 );
 
 driverEarningSchema.index(
@@ -43,10 +43,10 @@ driverEarningSchema.index(
   },
   {
     unique: true,
-  }
+  },
 );
 
 export const DriverEarning = mongoose.model(
   "DriverEarning",
-  driverEarningSchema
+  driverEarningSchema,
 );

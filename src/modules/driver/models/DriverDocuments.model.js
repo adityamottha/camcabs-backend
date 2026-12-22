@@ -6,7 +6,7 @@ const documentCredentialsSchema = new Schema(
     documentNumber: {
       type: String,
       required: true,
-      unique:true,
+      unique: true,
       trim: true,
     },
 
@@ -20,12 +20,11 @@ const documentCredentialsSchema = new Schema(
       required: true,
     },
   },
-  { _id: false }
+  { _id: false },
 );
 
+// Document block schema
 
- // Document block schema
- 
 const documentBlockSchema = new Schema(
   {
     urls: {
@@ -38,11 +37,10 @@ const documentBlockSchema = new Schema(
       required: true,
     },
   },
-  { _id: false }
+  { _id: false },
 );
 
-
- // Main DriverDocuments schema
+// Main DriverDocuments schema
 
 const driverDocumentSchema = new Schema(
   {
@@ -56,19 +54,19 @@ const driverDocumentSchema = new Schema(
 
     driverLicense: {
       type: documentBlockSchema,
-      unique:true,
+      unique: true,
       required: true,
     },
 
     insurance: {
       type: documentBlockSchema,
-      unique:true,
+      unique: true,
       required: true,
     },
 
     vehicleRC: {
       type: documentBlockSchema,
-      unique:true,
+      unique: true,
       required: true,
     },
 
@@ -91,9 +89,11 @@ const driverDocumentSchema = new Schema(
     rejectionReason: {
       type: String,
     },
-
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
-export const DriverDocuments = mongoose.model("DriverDocuments",driverDocumentSchema);
+export const DriverDocuments = mongoose.model(
+  "DriverDocuments",
+  driverDocumentSchema,
+);
