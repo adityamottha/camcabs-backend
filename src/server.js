@@ -1,11 +1,11 @@
 // // Force Node.js to use reliable, public DNS servers
-// import dns from 'node:dns/promises';
-// dns.setServers(['8.8.8.8', '1.1.1.1']);
+import dns from "node:dns/promises";
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 import "./config/env.js";
 
 import http from "http";
-import  {Server}  from "socket.io";
+import { Server } from "socket.io";
 
 import { connectDB } from "./db/databaseConn.js";
 import { app } from "./app.js";
@@ -40,18 +40,16 @@ io.on("connection", (socket) => {
 
 global.io = io;
 
-
 // START SERVER ---------------------
 const startServer = async () => {
   try {
-    await connectDB(); 
+    await connectDB();
 
-    startDriverStatusJob(); 
+    startDriverStatusJob();
 
     server.listen(PORT, () => {
       console.log("BACKEND RUNNING ON PORT", PORT);
     });
-
   } catch (error) {
     console.log("MONGO_DB CONNECTION ERROR:- ", error?.message);
   }

@@ -3,19 +3,25 @@ dotenv.config();
 
 import mongoose from "mongoose";
 import { DB_NAME } from "../constants.js";
+console.log(process.env.MONGODB_URI);
 
 const connectDB = async () => {
-    try {
-        const instanceConnection = await mongoose.connect(process.env.MONGODB_URI );
-
-        console.log(
-            "DATABASE CONNECTED SUCCESSFULLY!",
-            instanceConnection.connection.host
-        );
-    } catch (error) {
-        console.log("DATABASE CONNECTION FAILED!", error?.message);
-        process.exit(1);
+  try {
+    const mongoUri = process.env.MONGODB_URI;
+    if (mongoUri === undefined) {
+      throw new Error("MONGODB_URI is not defined");
     }
+
+    const instanceConnection = await mongoose.connect(`${mongoUri}/${DB_NAME}`);
+
+    console.log(
+      "DATABASE CONNECTED SUCCESSFULLY!",
+      instanceConnection.connection.host,
+    );
+  } catch (error) {
+    console.log("DATABASE CONNECTION FAILED!", error?.message);
+    process.exit(1);
+  }
 };
 
 export { connectDB };
